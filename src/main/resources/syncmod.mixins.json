@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "ru.syncmod.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["MobTargetMixin", "WitchMixin", "PoisonMixin", "SoupMixin", "WitchLootMixin",
+    "DeathItemsMixin", "HopperMixin", "ItemPickupMixin", "ItemOwnerAccessor"],
+  "client": ["KeyboardInputMixin", "GammaMixin", "DropGlowMixin", "SidebarMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

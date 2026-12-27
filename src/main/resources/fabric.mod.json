@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "syncmod",
+  "version": "1.37.0",
+  "name": "Link Your Lives",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.syncmod.SyncMod"],
+    "client": ["ru.syncmod.SyncClient"]
+  },
+  "mixins": ["syncmod.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

@@ -1,0 +1,7 @@
+{
+  "key.syncmod.menu": "Меню испытаний",
+  "effect.syncmod.no_break": "Нельзя ломать блоки",
+  "effect.syncmod.no_place": "Нельзя ставить блоки",
+  "effect.syncmod.no_boat": "Нельзя пользоваться лодкой",
+  "effect.syncmod.no_kill": "Нельзя убивать мобов"
+}
