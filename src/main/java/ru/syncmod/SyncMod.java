@@ -81,6 +81,7 @@ public class SyncMod implements ModInitializer {
                 (payload, context) -> pressed.put(context.player().getUUID(), payload));
 
         EventBars.register();
+        StatusCommands.register();
         RuleEffects.register();
         Restrictions.register();
         WitchFight.register();
