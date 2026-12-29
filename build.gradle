@@ -1,6 +1,6 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' }
 
-version = '1.37.0'
+version = '1.37.2'
 
 dependencies {
     minecraft 'com.mojang:minecraft:26.4.1'

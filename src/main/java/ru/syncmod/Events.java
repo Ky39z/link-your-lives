@@ -219,12 +219,12 @@ public class Events {
                     EventBars.track(witch, EventBars.Kind.WITCH);
                     witch.setCustomName(Component.literal(WITCH));
                     witch.setPersistenceRequired();
-                    // каждая следующая ведьма живучее на 5 HP
+                    // Каждая следующая ведьма получает ещё 5 HP до общего лимита.
                     int previous = Run.nextWitch(server);
                     if (previous < 5) witch.addTag(WitchFight.WEAK_SUMMONS);
                     AttributeInstance maxHealth = witch.getAttribute(Attributes.MAX_HEALTH);
                     if (maxHealth != null) {
-                        maxHealth.setBaseValue(maxHealth.getBaseValue() + 5 * previous);
+                        maxHealth.setBaseValue(Math.min(WitchFight.MAX_HP, maxHealth.getBaseValue() + 5.0 * previous));
                         witch.setHealth(witch.getMaxHealth());
                     }
                     witch.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, -1, 1));

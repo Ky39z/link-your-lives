@@ -24,6 +24,7 @@ import java.util.*;
 
 /** Бой со злой ведьмой: свита на половине здоровья и паутина после удара. */
 public final class WitchFight {
+    static final int MAX_HP = 50;
     private static final String MINION = "syncmod.witch_minion";
     static final String WEAK_SUMMONS = "syncmod.weak_summons";
 
@@ -51,6 +52,16 @@ public final class WitchFight {
     }
 
     public static void register() {
+        // Ограничиваем и ведьм из старых сохранений, не восстанавливая потерянное HP.
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (!(entity instanceof Mob mob) || !mob.entityTags().contains(EventBars.Kind.WITCH.tag)) return;
+            AttributeInstance health = mob.getAttribute(Attributes.MAX_HEALTH);
+            if (health != null && health.getBaseValue() > MAX_HP) {
+                health.setBaseValue(MAX_HP);
+                if (mob.getHealth() > MAX_HP) mob.setHealth(MAX_HP);
+            }
+        });
+
         // свита первых пяти ведьм бьёт вдвое слабее (метка переходит и на маленьких слизней)
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (!(entity instanceof Mob mob) || !mob.entityTags().contains(WEAK_MINION)) return;

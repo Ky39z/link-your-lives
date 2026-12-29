@@ -21,14 +21,13 @@ final class StatusCommands {
             dispatcher.register(Commands.literal("ping").executes(context -> {
                 var source = context.getSource();
                 int ping = source.getPlayerOrException().connection.latency();
-                source.sendSuccess(() -> Component.literal("Ваш пинг: " + ping + " мс"), false);
+                source.sendSuccess(() -> Component.literal(ping + " ms"), false);
                 return 1;
             }));
             dispatcher.register(Commands.literal("tps").executes(context -> {
                 var source = context.getSource();
                 double tps = ticks.rate();
-                String message = tps == 0 ? "TPS: идёт замер, повторите через секунду"
-                        : String.format(Locale.ROOT, "TPS сервера: %.2f", tps);
+                String message = String.format(Locale.ROOT, "%.2f", tps);
                 source.sendSuccess(() -> Component.literal(message), false);
                 return 1;
             }));

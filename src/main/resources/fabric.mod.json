@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "syncmod",
-  "version": "1.37.0",
+  "version": "1.37.2",
   "name": "Link Your Lives",
   "environment": "*",
   "entrypoints": {
